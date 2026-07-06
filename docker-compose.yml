@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Держим SQLite-файл в отдельном томе, а не поверх каталога database/
+      # (иначе volume перекрывает миграции из образа и схема расходится)
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+    volumes:
+      - sqlite_data:/data
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:

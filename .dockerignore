@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.git
+.idea
+node_modules
+vendor
+storage/logs
+*.sqlite
+tests/
